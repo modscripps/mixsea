@@ -121,11 +121,11 @@ def nsqfcn(s, t, p, p0, dp, lon, lat):
         pout = np.arange(p0 + dp / 2, np.max(pwin), dp)
 
         # Compute potential density of upper window pts at output pressures
-        sa_u = gsw.SA_from_SP(s_ep[0:-1], t_ep[0:-1], lon, lat)
+        sa_u = gsw.SA_from_SP(s_ep[0:-1], pwin[0:-1], lon, lat)
         pd_u = gsw.pot_rho_t_exact(sa_u, t_ep[0:-1], pwin[0:-1], pout)
 
         # Compute potential density of lower window pts at output pressures
-        sa_l = gsw.SA_from_SP(s_ep[1:], t_ep[1:], lon, lat)
+        sa_l = gsw.SA_from_SP(s_ep[1:], pwin[1:], lon, lat)
         pd_l = gsw.pot_rho_t_exact(sa_l, t_ep[1:], pwin[1:], pout)
 
         # Compute buoyancy frequency squared
