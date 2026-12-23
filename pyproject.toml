@@ -70,6 +70,10 @@ xfail_strict = true
 [tool.ruff]
 exclude = [".venv"]
 
+[tool.ruff.lint]
+# Set explicitly because the default rules differ between ruff versions.
+select = ["E4", "E7", "E9", "F"]
+
 [[tool.uv.index]]
 name = "testpypi"
 url = "https://test.pypi.org/simple/"
