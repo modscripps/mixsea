@@ -28,7 +28,7 @@ Bug fixes
 - `nsqfcn` treated 1 dbar as 1 m when computing the density gradient. It now
   converts pressure to depth with the hydrostatic balance and uses local
   gravity. This increases `N2` by about 0.5% near the surface and 3% near
-  5000 dbar.
+  5000 dbar. (:pull:`142`)
   By `Gunnar Voet <https://github.com/gunnarvoet>`_.
 
 Documentation
