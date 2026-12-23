@@ -47,8 +47,6 @@ def nsqfcn(s, t, p, p0, dp, lon, lat):
     pout : Pressure vector for n2
 
     """
-    G = 9.80655
-
     # Make sure data has dtype np.ndarray
     if type(s) is not np.ndarray:
         s = np.array(s)
@@ -129,7 +127,11 @@ def nsqfcn(s, t, p, p0, dp, lon, lat):
         pd_l = gsw.pot_rho_t_exact(sa_l, t_ep[1:], pwin[1:], pout)
 
         # Compute buoyancy frequency squared
-        n2 = G * (pd_l - pd_u) / (dp * pd_u)
+        # From hydrostatic balance dz = dP / (rho * g), so
+        # N^2 = g / rho * drho / dz = g^2 * drho / dP with dP in Pa.
+        dbar_to_pa = 1e4
+        g = gsw.grav(lat, pout)
+        n2 = g**2 * (pd_l - pd_u) / (dbar_to_pa * dp)
 
     else:
         print("  filtered pressure not monotonic")
