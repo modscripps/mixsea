@@ -21,6 +21,10 @@ Bug fixes
   rounding, so whether it was flagged depended on the floating-point value of
   `dnoise`. One-step overturns are now always kept.
   By `Gunnar Voet <https://github.com/gunnarvoet>`_.
+- `nsqfcn` passed temperature instead of pressure to `gsw.SA_from_SP` when
+  computing Absolute Salinity. This changes `N2` by a few percent.
+  (:pull:`139`)
+  By `Amala Bharadwaj <https://github.com/Amala-Bharadwaj>`_.
 
 Documentation
 ~~~~~~~~~~~~~
